@@ -1,0 +1,20 @@
+[T01] Normal input (practice-data.csv, 24 rows): PASS
+    expected: OK=11 AT_LIMIT=0 ALARM=13 INVALID=0; 13 state changes; first event SAMPLE-0003 OK->ALARM
+    observed: OK=11 AT_LIMIT=0 ALARM=13 INVALID=0; 13 state changes; first event SAMPLE-0003 OK->ALARM
+    evidence: output/state_log.csv and output/events.csv from run; mock-input.json matches CSV: True
+
+[T02a] Empty input file (0 bytes): PASS
+    expected: Rejected with an explicit error; no readings produced
+    observed: ValueError: empty input: no header row
+    evidence: input/synthetic/SYNTHETIC_T02a_empty.csv (labeled synthetic)
+
+[T02b] Missing value (SAMPLE-0005 value blank): PASS
+    expected: SAMPLE-0005 flagged INVALID 'value missing', not filled; OK=10 ALARM=13 INVALID=1; 13 state changes
+    observed: OK=10 AT_LIMIT=0 ALARM=13 INVALID=1; 13 state changes; INVALID note: value missing
+    evidence: input/synthetic/SYNTHETIC_T02b_missing_value.csv (labeled synthetic)
+
+[T03] Constraint violation (value 250; sensor 'pressure'): PASS
+    expected: SAMPLE-0002 INVALID 'value 250 outside 0-100'; SAMPLE-0007 INVALID 'unknown sensor'; OK=10 ALARM=12 INVALID=2; 13 state changes
+    observed: OK=10 AT_LIMIT=0 ALARM=12 INVALID=2; 13 state changes; notes: {'SAMPLE-0002': 'value 250 outside 0-100', 'SAMPLE-0007': "unknown sensor 'pressure'"}
+    evidence: input/synthetic/SYNTHETIC_T03_constraint_violation.csv (labeled synthetic)
+
